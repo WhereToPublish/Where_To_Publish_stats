@@ -19,19 +19,9 @@ unethic_idx = ismember(data_table.PublisherType,...
     {'For-profit','For-profit associated with a society'});
 
 %% extract the APCs for each category + pool non-profit and UP together in a 4th category
-APCs = data_table.APC___;
-% remove year of APC information
-APC.all = NaN(size(APCs));
-for i = 1:size(APCs,1)
-    if ismember(' ',APCs{i}) || ismember('(',APCs{i}) % APC + year of APC (e.g., '4000 (2025)') => extract only the APC and ignore the rest
-        APC.all(i) = str2double(extractBefore(APCs(i), ' '));
-    elseif isempty(APCs{i}) % no data: empty cell => NaN
-        APC.all(i) = NaN;
-    else % just APC (e.g., '4000') => convert to number
-        APC.all(i) = str2double(APCs{i});
-    end
-end
-
+% extract all APCs
+[APC.all] = APC_extraction(data_table);
+% extract APCs depending on journals
 APC.FP = APC.all(FP_idx);
 APC.NP = APC.all(NP_idx);
 APC.UP = APC.all(UP_idx);

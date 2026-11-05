@@ -5,16 +5,17 @@
 
 %% load the data
 [data_table] = load_whereToPublish_data;
+[APCs] = APC_extraction(data_table);
 
 %% extract the data for each category + pool non-profit and UP together in a 4th category
-APC.FP = data_table.APC___(strcmp(data_table.PublisherType,'For-profit'));
-APC.NP = data_table.APC___(strcmp(data_table.PublisherType,'Non-profit'));
-APC.UP = data_table.APC___(ismember(data_table.PublisherType,{'University Press','University Press associated with a society'})); % pool together all university press
-APC.FP_S = data_table.APC___(strcmp(data_table.PublisherType,'For-profit associated with a society')); % create a separate category for journals associated with a society
+APC.FP = APCs(strcmp(data_table.PublisherType,'For-profit'));
+APC.NP = APCs(strcmp(data_table.PublisherType,'Non-profit'));
+APC.UP = APCs(ismember(data_table.PublisherType,{'University Press','University Press associated with a society'})); % pool together all university press
+APC.FP_S = APCs(strcmp(data_table.PublisherType,'For-profit associated with a society')); % create a separate category for journals associated with a society
 
 % to simplify with just 2 groups
-APC.ethic = data_table.APC___(ismember(data_table.PublisherType,{'Non-profit','University Press','University Press associated with a society'})); % pool together all university press
-APC.unethic = data_table.APC___(ismember(data_table.PublisherType,{'For-profit','For-profit associated with a society'}));
+APC.ethic = APCs(ismember(data_table.PublisherType,{'Non-profit','University Press','University Press associated with a society'})); % pool together all university press
+APC.unethic = APCs(ismember(data_table.PublisherType,{'For-profit','For-profit associated with a society'}));
 
 %% display first graphs with the distribution for each
 % just show ethic (NP+UP) against unethic (FP)

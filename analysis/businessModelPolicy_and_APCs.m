@@ -3,6 +3,7 @@
 
 %% load the data
 [data_table] = load_whereToPublish_data;
+[APCs] = APC_extraction(data_table);
 
 %% filter to keep only for-profit journals
 forProfit_journals_idx = ismember(data_table.PublisherType,{'For-profit','For-profit associated with a society'});
@@ -23,15 +24,15 @@ data_forProfit = data_table(forProfit_journals_idx,:);
 % unfair as these journals have 0€ APCs (+ not very likely as we are in the
 % for-profit category)
 OA_journals_idx = ismember(data_forProfit.BusinessModel,{'OA'});
-OA_APCs = data_forProfit.APC___(OA_journals_idx);
+OA_APCs = APCs(OA_journals_idx);
 % non-OA journals
 nonOA_journals_idx = ismember(data_forProfit.BusinessModel,{'Hybrid','Subscription'});
-nonOA_APCs = data_forProfit.APC___(nonOA_journals_idx);
+nonOA_APCs = APCs(nonOA_journals_idx);
 % split non-OA between Hybrid and Subscription
 hybrid_journals_idx = ismember(data_forProfit.BusinessModel,{'Hybrid'});
-hybrid_APCs = data_forProfit.APC___(hybrid_journals_idx);
+hybrid_APCs = APCs(hybrid_journals_idx);
 % subscribe_journals_idx = ismember(data_forProfit.BusinessModel,{'Subscription'});
-% subscribe_APCs = data_forProfit.APC___(subscribe_journals_idx);
+% subscribe_APCs = APCs(subscribe_journals_idx);
 
 %% perform stats
 % check if distributions can be considered normal or not
